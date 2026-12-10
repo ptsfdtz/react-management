@@ -1,32 +1,26 @@
-# learn-react
+# React 后台管理演示
 
-| 平台   | 链接                                   |
-| ------ | -------------------------------------- |
-| Github | https://ptsfdtz.github.io/learn-react/ |
+这是我的第一个 React 项目。线上演示：[react-management](https://ptsfdtz.github.io/react-management/)。
 
-## introduction
-## 技术栈
+## 开发
 
-- **语言与脚手架**: JavaScript (ESNext) + Create React App (`react-scripts`)
-- **前端框架**: React `^18.x` (`react`, `react-dom`)
-- **状态管理**: Redux Toolkit (`@reduxjs/toolkit`, `react-redux`)
-- **路由**: `react-router-dom` (v6)
-- **UI 组件库**: Ant Design (`antd`, `@ant-design/icons`)
-- **HTTP 客户端**: `axios`
-- **图表**: `echarts`
-- **日期处理**: `dayjs`
-- **Mock / 本地服务**: `mockjs`, `express`
-- **测试**: `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`
-- **构建/部署工具（开发依赖）**: `@babel/plugin-proposal-private-property-in-object`, `gh-pages`
+推荐 Node.js 24（也支持 Node.js 22.12+）。
 
-## 项目结构（摘要）
+```sh
+npm ci
+npm start
+npm test
+npm run build
+```
 
-- `src/api/`：网络请求与 mock 数据
-- `src/components/`：通用组件（侧边栏、头部、标签等）
-- `src/pages/`：页面组件（主布局、首页、用户、商品等）
-- `src/store/`：Redux store 与 reducers
-- `src/router/`：路由配置
+使用 React、Redux Toolkit、React Router、Ant Design、ECharts 和 Vite。用户列表和图表使用浏览器中的模拟数据，不请求后端；用户编辑仅在当前页面会话里有效，刷新后会重置。
 
-这是我的第一个react项目 历久弥新
+生产构建输出到 `build/`，默认部署到 GitHub Pages 的 `/react-management/` 子路径。构建同时生成 `404.html`，让项目内的前端路由直达或刷新时仍可以渲染；GitHub Pages 对此类路径仍可能返回 HTTP 404。
 
-部署失效了 我决定修复他
+## 项目结构
+
+- `src/api/`：演示数据和用户列表操作
+- `src/components/`：侧边栏、头部、标签等组件
+- `src/pages/`：首页、用户、商品等页面
+- `src/store/`：Redux 状态
+- `src/router/`：前端路由

@@ -6,8 +6,8 @@ const tapSlice = createSlice({
         isCollapse: false,
         tabList: [
             {
-                path: "/",
-                name: "Home",
+                path: "/home",
+                name: "home",
                 label: "首页"
             },
         ],
@@ -18,13 +18,8 @@ const tapSlice = createSlice({
             state.isCollapse = !state.isCollapse;
         },
         selectMenuList: (state, { payload: val }) => {  // 修正拼写错误
-            if (val.name !== "Home") {
-                state.currentMenu = val;
-                const index = state.tabList.findIndex(item => item.name === val.name);
-                if (index === -1) {
-                    state.tabList.push(val);
-                }
-            }
+            state.currentMenu = val;
+            if (!state.tabList.some(item => item.name === val.name)) state.tabList.push(val);
         },
         closeTab: (state, { payload: val }) => {
             const res = state.tabList.findIndex(item => item.name === val.name);

@@ -1,23 +1,10 @@
-// mock数据模拟
-import Mock from 'mockjs'
+const brands = ["苹果", "vivo", "oppo", "魅族", "三星", "小米"];
 
-// 图表数据
-let List = []
 const data = {
-  getStatisticalData: () => {
-    //Mock.Random.float 产生随机数100到8000之间 保留小数 最小0位 最大0位
-    for (let i = 0; i < 7; i++) {
-      List.push(
-        Mock.mock({
-          苹果: Mock.Random.float(100, 8000, 0, 0),
-          vivo: Mock.Random.float(100, 8000, 0, 0),
-          oppo: Mock.Random.float(100, 8000, 0, 0),
-          魅族: Mock.Random.float(100, 8000, 0, 0),
-          三星: Mock.Random.float(100, 8000, 0, 0),
-          小米: Mock.Random.float(100, 8000, 0, 0)
-        })
-      )
-    }
+  getStatisticalData() {
+    const orders = Array.from({ length: 7 }, () =>
+      Object.fromEntries(brands.map((brand) => [brand, 100 + Math.floor(Math.random() * 7901)])),
+    );
     return {
       code: 20000,
       data: {
@@ -89,7 +76,7 @@ const data = {
         // 折线图
         orderData: {
           date: ['20191001', '20191002', '20191003', '20191004', '20191005', '20191006', '20191007'],
-          data: List
+          data: orders
         },
         tableData: [
           {

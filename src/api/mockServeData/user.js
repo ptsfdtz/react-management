@@ -1,148 +1,45 @@
-import Mock from "mockjs";
+// Local demo records only. IDs are unique within one page session.
+const surnames = ['王', '李', '张', '刘', '陈', '杨', '赵', '周', '吴', '徐'];
+const givenNames = ['晨', '明', '宁', '雨', '安', '洋', '杉', '琳', '卓', '宁远', '宇', '亦然', '泽', '晴', '浩', '文', '乐', '凯', '瑶', '青'];
+const addresses = ['南京市鼓楼区', '南京市浦口区', '苏州市姑苏区', '无锡市梁溪区', '扬州市广陵区'];
 
-// get请求从config.url获取参数，post从config.body中获取参数
-function param2Obj(url) {
-  const search = url.split("?")[1];
-  if (!search) {
-    return {};
-  }
-  return JSON.parse(
-    '{"' +
-      decodeURIComponent(search)
-        .replace(/"/g, '\\"')
-        .replace(/&/g, '","')
-        .replace(/=/g, '":"') +
-      '"}'
-  );
-}
+export function createUserStore() {
+  let nextId = 1;
+  let users = Array.from({ length: 200 }, (_, i) => ({
+    id: String(nextId++),
+    name: surnames[i % surnames.length] + givenNames[Math.floor(i / surnames.length)],
+    addr: addresses[i % addresses.length],
+    age: 18 + (i % 43),
+    birth: `${1966 + (i % 43)}-${String(i % 12 + 1).padStart(2, '0')}-15`,
+    sex: i % 2,
+  }));
 
-let List = [];
-const count = 200;
+  const result = (message) => ({ code: 20000, data: { message } });
+  const fields = ({ name, addr, age, birth, sex }) => ({ name, addr, age, birth, sex: Number(sex) });
 
-for (let i = 0; i < count; i++) {
-  List.push(
-    Mock.mock({
-      id: Mock.Random.guid(),
-      name: Mock.Random.cname(),
-      addr: Mock.mock("@county(true)"),
-      "age|18-60": 1,
-      birth: Mock.Random.date(),
-      sex: Mock.Random.integer(0, 1),
-    })
-  );
-}
-
-const user = {
-  /**
-   * 获取列表
-   * 要带参数 name, page, limt; name可以不填, page,limit有默认值。
-   * @param name, page, limit
-   * @return {{code: number, count: number, data: *[]}}
-   */
-  getUserList: (config) => {
-    const { name, page = 1, limit = 20 } = param2Obj(config.url);
-    const mockList = List.filter((user) => {
-      if (
-        name &&
-        user.name.indexOf(name) === -1 &&
-        user.addr.indexOf(name) === -1
-      )
-        return false;
-      return true;
-    });
-    const pageList = mockList.filter(
-      (item, index) => index < limit * page && index >= limit * (page - 1)
-    );
-    return {
-      code: 20000,
-      count: mockList.length,
-      list: pageList,
-    };
-  },
-  /**
-   * 增加用户
-   * @param name, addr, age, birth, sex
-   * @return {{code: number, data: {message: string}}}
-   */
-  createUser: (config) => {
-    const { name, addr, age, birth, sex } = JSON.parse(config.body);
-    List.unshift({
-      id: Mock.Random.guid(),
-      name: name,
-      addr: addr,
-      age: age,
-      birth: birth,
-      sex: sex,
-    });
-    return {
-      code: 20000,
-      data: {
-        message: "添加成功",
-      },
-    };
-  },
-  /**
-   * 删除用户
-   * @param id
-   * @return {*}
-   */
-  deleteUser: (config) => {
-    const { id } = JSON.parse(config.body);
-    if (!id) {
-      return {
-        code: -999,
-        message: "参数不正确",
-      };
-    } else {
-      List = List.filter((u) => u.id !== id);
+  return {
+    getUserList({ name = '', page = 1, limit = 20 } = {}) {
+      const matches = users.filter((item) => !name || item.name.includes(name) || item.addr.includes(name));
       return {
         code: 20000,
-        message: "删除成功",
+        count: matches.length,
+        list: matches.slice((page - 1) * limit, page * limit).map((item) => ({ ...item })),
       };
-    }
-  },
-  /**
-   * 批量删除
-   * @param config
-   * @return {{code: number, data: {message: string}}}
-   */
-  batchremove: (config) => {
-    let { ids } = param2Obj(config.url);
-    ids = ids.split(",");
-    List = List.filter((u) => !ids.includes(u.id));
-    return {
-      code: 20000,
-      data: {
-        message: "批量删除成功",
-      },
-    };
-  },
-  /**
-   * 修改用户
-   * @param id, name, addr, age, birth, sex
-   * @return {{code: number, data: {message: string}}}
-   */
-  updateUser: (config) => {
-    const { id, name, addr, age, birth, sex } = JSON.parse(config.body);
-    const sex_num = parseInt(sex);
-    List.some((u) => {
-      if (u.id === id) {
-        u.name = name;
-        u.addr = addr;
-        u.age = age;
-        u.birth = birth;
-        u.sex = sex_num;
-        return true;
-      }
-      return false;
-    });
-    return {
-      code: 20000,
-      data: {
-        message: "编辑成功",
-      },
-    };
-  },
-};
-
-export default user;
+    },
+    createUser(record) {
+      users.unshift({ id: String(nextId++), ...fields(record) });
+      return result('添加成功');
+    },
+    updateUser(record) {
+      const item = users.find((user) => user.id === record.id);
+      if (!item) return { code: -999, message: '用户不存在' };
+      Object.assign(item, fields(record));
+      return result('编辑成功');
+    },
+    deleteUser({ id }) {
+      if (!id) return { code: -999, message: '参数不正确' };
+      users = users.filter((user) => user.id !== id);
+      return result('删除成功');
+    },
+  };
+}

@@ -1,40 +1,10 @@
-import http from './axios'
+import home from './mockServeData/home.js';
+import { createUserStore } from './mockServeData/user.js';
 
-export const getData = () => {
-    return http.request({
-        url: '/home/getData',
-        method: 'get'
-    })
-}
-
-export const getUser = (params) => {
-    return http.request({
-        url: '/user/getUser',
-        method: 'get',
-        params
-    })
-}
-
-export const addUser = (data) => {
-    return http.request({
-        url: '/user/addUser',
-        method: 'post',
-        data
-    })
-}
-
-export const editUser = (data) => {
-    return http.request({
-        url: '/user/editUser',
-        method: 'post',
-        data
-    })
-}
-
-export const delUser = (data) => {
-    return http.request({
-        url: '/user/delUser',
-        method: 'post',
-        data
-    })
-}   
+// The static Pages demo doesn't send its synthetic data over the network.
+const users = createUserStore();
+export const getData = async () => ({ data: home.getStatisticalData() });
+export const getUser = async (params) => ({ data: users.getUserList(params) });
+export const addUser = async (record) => ({ data: users.createUser(record) });
+export const editUser = async (record) => ({ data: users.updateUser(record) });
+export const delUser = async (record) => ({ data: users.deleteUser(record) });
