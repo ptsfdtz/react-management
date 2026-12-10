@@ -44,7 +44,6 @@ const routes = [
   },
 ];
 
-const basename =
-  process.env.NODE_ENV === "production" ? "/react-management" : undefined;
+const basename = import.meta.env.BASE_URL;
 
 export default createBrowserRouter(routes, { basename });

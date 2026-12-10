@@ -66,7 +66,6 @@ const User = () => {
       .validateFields()
       .then((val) => {
         val.birth = dayjs(val.birth).format("YYYY-MM-DD");
-        console.log(val);
         // 调用后端接口
         if (modelType) {
           //编辑
@@ -113,7 +112,7 @@ const User = () => {
     },
     {
       title: "操作",
-      render: (rowData) => {
+      render: (_, rowData) => {
         return (
           <div className="flex-box">
             <Button

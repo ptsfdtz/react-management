@@ -37,33 +37,12 @@ const CommonAside = ({ collapsed }) => {
     const navigate = useNavigate()
     const dispatch = useDispatch()
 
-    //添加数据到store
-    const setTabList = (val) => {
-        dispatch(selectMenuList())
-    }
-    //点击菜单跳转页面
-    const selectMenu = (e) => {
-        navigate(e.key);
-
-        let data;
-        MenuConfig.some(item => {
-            if (item.path === e.keyPath[e.keyPath.length - 1]) {
-                data = item.children?.find(child => child.path === e.key);
-                return true; // stop iteration once the item is found
-            }
-            return false;
-        });
-
-        if (data) {
-            setTabList({
-                path: data.path,
-                name: data.name,
-                label: data.label
-            });
-            navigate(e.key);
-        } else {
-            console.error("Data not found for the selected menu item");
-        }
+    const selectMenu = ({ key }) => {
+        const item = MenuConfig.flatMap((entry) => entry.children ?? [entry])
+            .find((entry) => entry.path === key);
+        if (!item) return;
+        dispatch(selectMenuList({ path: item.path, name: item.name, label: item.label }));
+        navigate(item.path);
     };
 
     return (
@@ -72,7 +51,7 @@ const CommonAside = ({ collapsed }) => {
             <Menu
                 theme="dark"
                 mode="inline"
-                defaultSelectedKeys={['1']}
+                defaultSelectedKeys={['/home']}
                 style={{
                     height: '100%',
                 }}
