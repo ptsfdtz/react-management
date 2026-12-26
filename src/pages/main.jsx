@@ -1,40 +1,28 @@
-import React from "react";
-import { Outlet } from "react-router-dom";
-import { Layout, theme } from "antd";
-import CommonAside from "../components/commonAside";
-import CommonHeader from "../components/commonHeader";
-import { useSelector } from "react-redux";
-import CommonTag from "../components/commonTag";
+import React, { Suspense, useState } from 'react';
+import { Outlet } from 'react-router-dom';
+import { Grid, Layout, Spin } from 'antd';
+import { useDispatch, useSelector } from 'react-redux';
+import CommonAside from '../components/commonAside';
+import CommonHeader from '../components/commonHeader';
+import CommonTag from '../components/commonTag';
+import { collapseMenu } from '../store/reducers/tap';
 
-const { Content } = Layout;
-
-const Main = () => {
-  // const [collapsed, setCollapsed] = useState(false);
-  const {
-    token: { colorBgContainer, borderRadiusLG },
-  } = theme.useToken();
-  // 获取展开收起的状态
-  const Collapsed = useSelector((state) => state.tab.isCollapse);
+export default function Main() {
+  const mobile = Grid.useBreakpoint().md === false;
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const collapsed = useSelector((state) => state.tab.isCollapse);
+  const dispatch = useDispatch();
   return (
     <Layout className="main-container">
-      <CommonAside collapsed={Collapsed} />
+      <CommonAside collapsed={collapsed} mobile={mobile} open={drawerOpen} onClose={() => setDrawerOpen(false)} />
       <Layout>
-        <CommonHeader collapsed={Collapsed} />
+        <CommonHeader collapsed={mobile || collapsed}
+          onToggle={() => mobile ? setDrawerOpen(true) : dispatch(collapseMenu())} />
         <CommonTag />
-        <Content
-          style={{
-            margin: "24px 16px",
-            padding: 24,
-            minHeight: 280,
-            background: colorBgContainer,
-            borderRadius: borderRadiusLG,
-          }}
-        >
-          <Outlet></Outlet>
-        </Content>
+        <Layout.Content className="page-content">
+          <Suspense fallback={<Spin size="large" />}><Outlet /></Suspense>
+        </Layout.Content>
       </Layout>
     </Layout>
   );
-};
-
-export default Main;
+}

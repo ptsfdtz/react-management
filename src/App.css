@@ -1,0 +1,31 @@
+.main-container { min-height: 100vh; }
+.main-container .page-content {
+  min-width: 0;
+  margin: 18px 20px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 10px;
+}
+.main-container .header-container {
+  height: 64px;
+  background: #fff;
+  padding: 0 20px;
+}
+.header-container .demo-status {
+  color: #536781;
+  margin-left: auto;
+  margin-right: 16px;
+  font-size: 13px;
+}
+.header-container .quick-menu {
+  padding: 0;
+  cursor: pointer;
+  border: none;
+  border-radius: 50%;
+  background: none;
+}
+@media (max-width: 767px) {
+  .main-container .page-content { margin: 12px 8px; padding: 16px 10px; }
+  .main-container .header-container { padding: 0 12px; }
+  .main-container .common-tag { padding: 12px 0 0 10px; }
+}

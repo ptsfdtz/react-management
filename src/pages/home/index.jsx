@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { Col, Row, Card, Table } from 'antd';
-import * as Icon from '@ant-design/icons';
+import { CheckCircleOutlined, ClockCircleOutlined, CloseCircleOutlined } from '@ant-design/icons';
+import userImg from '../../assets/images/user.jpg';
 import './home.css';
 import MyEcharts from "../../components/Echarts/index";
 import { getData } from '../../api';
 
-const iconToElement = (name) => React.createElement(Icon[name]);
+const icons = { CheckCircleOutlined, ClockCircleOutlined, CloseCircleOutlined };
+const iconToElement = (name) => React.createElement(icons[name]);
 
 const columns = [
-    { title: '课程', dataIndex: 'name' },
+    { title: '品牌', dataIndex: 'name' },
     { title: '今日购买', dataIndex: 'todayBuy' },
     { title: '本月购买', dataIndex: 'monthBuy' },
     { title: '总购买', dataIndex: 'totalBuy' }
@@ -24,7 +26,6 @@ const countData = [
 ];
 
 const Home = () => {
-    const userImg = require("../../assets/images/user.jpg");
     const [echartData, setEchartData] = useState({});
     const [tableData, setTableData] = useState([]);
 
@@ -70,11 +71,11 @@ const Home = () => {
     }, []);
 
     return (
-        <Row className='home'>
-            <Col span={8}>
+        <Row className='home' gutter={[16, 16]}>
+            <Col xs={24} xl={8}>
                 <Card hoverable>
                     <div className='user'>
-                        <img src={userImg} alt="userimg" />
+                        <img src={userImg} alt="演示管理员" />
                         <div className='user-info'>
                             <p className='user-name'>Admin</p>
                             <p className='user-account'>超级管理员</p>
@@ -86,11 +87,11 @@ const Home = () => {
                     </div>
                 </Card>
                 <Card>
-                    <Table rowKey={"name"} columns={columns} dataSource={tableData} pagination={false} />
+                    <Table rowKey="name" columns={columns} dataSource={tableData} pagination={false} size="small" scroll={{ x: 325 }} />
                 </Card>
             </Col>
-            <Col span={16}>
-                <div className='num'>
+            <Col xs={24} xl={16}>
+                <div className='metrics'>
                     {countData.map((item, index) => (
                         <Card key={index}>
                             <div className='icon-box' style={{ backgroundColor: item.color }}>
@@ -104,11 +105,10 @@ const Home = () => {
                     ))}
                 </div>
                 <div>
-                    {/* 解释： 这里的MyEcharts组件是自己写的，在components/Echarts/index.js中，它接收一个chartData对象，里面包含xData和series两个属性，分别表示x轴数据和多个系列数据。 */}
                     {echartData.order && <MyEcharts chartData={echartData.order} style={{ height: '280px' }} />}
                     <div className='graph'>
-                        {echartData.user && <MyEcharts chartData={echartData.user} style={{ height: '280px', width: '50%' }} />}
-                        {echartData.video && <MyEcharts chartData={echartData.video} isAxisChart={false} style={{ height: '260px', width: '50%' }} />}
+                        {echartData.user && <MyEcharts chartData={echartData.user} style={{ height: '280px' }} />}
+                        {echartData.video && <MyEcharts chartData={echartData.video} isAxisChart={false} style={{ height: '260px' }} />}
                     </div>
                 </div>
             </Col>

@@ -1,0 +1,43 @@
+.records {
+  color: #24334a;
+  line-height: 1.6;
+}
+.records-heading,
+.records-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.records-heading {
+  justify-content: space-between;
+}
+.records-heading h1 {
+  font-size: 21px;
+  line-height: 1.5;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+.records-heading p {
+  font-size: 13px;
+  color: #627083;
+  margin-top: 3px;
+}
+.records-filters .ant-input-search {
+  max-width: 335px;
+}
+.records-filters .ant-select {
+  width: 130px;
+}
+.records .ant-table {
+  min-width: 0;
+}
+.records .ant-pagination {
+  flex-wrap: wrap;
+}
+@media (max-width: 620px) {
+  .records-filters .ant-input-search { max-width: 100%; }
+  .records-filters .ant-select { width: auto; flex: 1; min-width: 110px; }
+  .records .ant-pagination .ant-pagination-options { display: none; }
+}

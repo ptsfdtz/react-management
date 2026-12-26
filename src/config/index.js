@@ -10,7 +10,7 @@ export default [
     {
         path: '/mall',
         name: 'mall',
-        label: '物品管理',
+        label: '商品管理',
         icon: 'ShopOutlined',
         url: '/mall/index'
     },
@@ -23,19 +23,19 @@ export default [
     },
     {
         path: '/other',
-        label: '其他',
+        label: '运营工具',
         icon: 'SettingOutlined',
         children: [
             {
                 path: '/other/pageOne',
                 name: 'page1',
-                label: '页面1',
+                label: '库存提醒',
                 icon: 'SettingOutlined'
             },
             {
                 path: '/other/pageTwo',
                 name: 'page2',
-                label: '页面2',
+                label: '操作记录',
                 icon: 'SettingOutlined'
             }
         ]

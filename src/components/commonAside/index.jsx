@@ -1,65 +1,47 @@
-import React from 'react';
-import MenuConfig from "../../config/index"
-import *as Icon from '@ant-design/icons';
-import { useNavigate } from 'react-router-dom'
-import { Layout, Menu } from 'antd';
-import { useDispatch } from "react-redux"
-import { selectMenuList } from '../../store/reducers/tap'
+import React, { useEffect } from 'react';
+import { Drawer, Layout, Menu } from 'antd';
+import { HomeOutlined, SettingOutlined, ShopOutlined, UserOutlined } from '@ant-design/icons';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import MenuConfig from '../../config';
+import { selectMenuList } from '../../store/reducers/tap';
 
-const { Sider } = Layout;
-const iconToElement = (name) => React.createElement(Icon[name])
-//处理菜单的数据
+const icons = { HomeOutlined, SettingOutlined, ShopOutlined, UserOutlined };
+const items = MenuConfig.map(({ path, label, icon, children }) => ({
+  key: path,
+  label,
+  icon: React.createElement(icons[icon]),
+  children: children?.map((item) => ({ key: item.path, label: item.label })),
+}));
+const pages = MenuConfig.flatMap((entry) => entry.children ?? [entry]);
 
-const items = MenuConfig.map(icon => {
-    //没有子菜单
-    const child = {
-        key: icon.path,
-        icon: iconToElement(icon.icon),
-        label: icon.label,
-    }
-    //有子菜单
-    if (icon.children) {
-        child.children = icon.children.map(item => {
-            return {
-                key: item.path,
-                label: item.label,
-            }
-        })
-    }
-    return child
-})
+export default function CommonAside({ collapsed, mobile, open, onClose }) {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const dispatch = useDispatch();
+  const active = pages.find((item) => item.path.toLowerCase() === pathname.toLowerCase());
 
+  useEffect(() => {
+    if (active) dispatch(selectMenuList({ path: active.path, name: active.name, label: active.label }));
+  }, [active, dispatch]);
 
-
-//动态获取icon
-
-const CommonAside = ({ collapsed }) => {
-    const navigate = useNavigate()
-    const dispatch = useDispatch()
-
-    const selectMenu = ({ key }) => {
-        const item = MenuConfig.flatMap((entry) => entry.children ?? [entry])
-            .find((entry) => entry.path === key);
-        if (!item) return;
-        dispatch(selectMenuList({ path: item.path, name: item.name, label: item.label }));
-        navigate(item.path);
-    };
-
+  const menu = (
+    <Menu theme={mobile ? 'light' : 'dark'} mode="inline" defaultOpenKeys={['/other']}
+      selectedKeys={active ? [active.path] : []} items={items}
+      onClick={({ key }) => { navigate(key); onClose(); }} />
+  );
+  if (mobile) {
     return (
-        <Sider trigger={null} collapsed={collapsed}>
-            <h3 className='app-name' style={{ margin: 0 }}>{collapsed ? "后台管理" : "通用后台管理系统"}</h3>
-            <Menu
-                theme="dark"
-                mode="inline"
-                defaultSelectedKeys={['/home']}
-                style={{
-                    height: '100%',
-                }}
-                onClick={selectMenu}
-                items={items}
-            />
-        </Sider>
-    )
+      <Drawer title="后台管理" placement="left" width={252} open={open} onClose={onClose}
+        styles={{ body: { padding: 0 } }}>
+        {menu}
+      </Drawer>
+    );
+  }
+  return (
+    <Layout.Sider trigger={null} collapsed={collapsed}>
+      <h3 className="app-name">{collapsed ? '管理' : '通用后台管理系统'}</h3>
+      {menu}
+    </Layout.Sider>
+  );
 }
-
-export default CommonAside;

@@ -1,49 +1,24 @@
-import { createBrowserRouter, Navigate } from "react-router-dom";
-import Main from "../pages/main";
-import Home from "../pages/home";
-import Mall from "../pages/mall";
-import User from "../pages/user";
-import PageOne from "../pages/other/pageOne";
-import PageTwo from "../pages/other/pageTwo";
-const routes = [
-  {
-    path: "/",
-    Component: Main,
-    children: [
-      //重定向
-      {
-        path: "/",
-        element: <Navigate to="/home" replace />,
-      },
-      {
-        path: "home",
-        Component: Home,
-      },
-      {
-        path: "mall",
-        Component: Mall,
-      },
-      {
-        path: "user",
-        Component: User,
-      },
-      {
-        path: "other",
-        children: [
-          {
-            path: "PageOne",
-            Component: PageOne,
-          },
-          {
-            path: "PageTwo",
-            Component: PageTwo,
-          },
-        ],
-      },
-    ],
-  },
-];
+import { lazy } from 'react';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
+import Main from '../pages/main';
+import Mall from '../pages/mall';
+import User from '../pages/user';
+import StockAlerts from '../pages/other/pageOne';
+import Activity from '../pages/other/pageTwo';
 
-const basename = import.meta.env.BASE_URL;
+const Home = lazy(() => import('../pages/home'));
+const routes = [{
+  path: '/',
+  Component: Main,
+  children: [
+    { index: true, element: <Navigate to="/home" replace /> },
+    { path: 'home', Component: Home },
+    { path: 'mall', Component: Mall },
+    { path: 'user', Component: User },
+    { path: 'other/pageOne', Component: StockAlerts },
+    { path: 'other/pageTwo', Component: Activity },
+    { path: '*', element: <Navigate to="/home" replace /> },
+  ],
+}];
 
-export default createBrowserRouter(routes, { basename });
+export default createBrowserRouter(routes, { basename: import.meta.env.BASE_URL });

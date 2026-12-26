@@ -1,89 +1,30 @@
 import React, { useRef, useEffect } from 'react';
-import * as echarts from 'echarts';
+import { init, use } from 'echarts/core';
+import { BarChart, LineChart, PieChart } from 'echarts/charts';
+import { GridComponent, TooltipComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
 
-// echarts的配置数据
-const axisOption = {
-    textStyle: {
-        color: "#333",
-    },
-    // 提示框
-    tooltip: {
-        trigger: "axis",
-    },
-    xAxis: {
-        type: "category", // 类目轴
-        data: [],
-        axisLine: {
-            lineStyle: {
-                color: "#17b3a3",
-            },
-        },
-        axisLabel: {
-            interval: 0,
-            color: "#333",
-        },
-    },
-    yAxis: [
-        {
-            type: "value",
-            axisLine: {
-                lineStyle: {
-                    color: "#17b3a3",
-                },
-            },
-        },
-    ],
-    color: ["#2ec7c9", "#b6a2de", "#5ab1ef", "#ffb980", "#d87a80", "#8d98b3"],
-    series: [],
+use([BarChart, LineChart, PieChart, GridComponent, TooltipComponent, CanvasRenderer]);
+
+export default function Echarts({ style, chartData, isAxisChart = true }) {
+  const container = useRef(null);
+  useEffect(() => {
+    const chart = init(container.current);
+    const options = isAxisChart
+      ? {
+        tooltip: { trigger: 'axis', confine: true },
+        grid: { top: 24, bottom: 32, left: 50, right: 26 },
+        xAxis: { type: 'category', data: chartData.xData, axisLabel: { hideOverlap: true } },
+        yAxis: { type: 'value' },
+      }
+      : { tooltip: { trigger: 'item', confine: true } };
+    chart.setOption({ ...options, series: chartData.series });
+    const observer = new ResizeObserver(() => chart.resize());
+    observer.observe(container.current);
+    return () => {
+      observer.disconnect();
+      chart.dispose();
+    };
+  }, [chartData, isAxisChart]);
+  return <div style={style} ref={container} />;
 }
-
-const normalOption = {
-    tooltip: {
-        trigger: "item",
-    },
-    color: [
-        "#0f78f4",
-        "#dd536b",
-        "#9462e5",
-        "#a6a6a6",
-        "#e1bb22",
-        "#39c362",
-        "#3ed1cf",
-    ],
-    series: [],
-}
-
-const Echarts = ({ style, chartData, isAxisChart = true }) => {
-    const echartRef = useRef();
-    const echartObj = useRef(null);
-    useEffect(() => {
-        let options
-        // 实例化echarts
-        echartObj.current = echarts.init(echartRef.current)
-        // 设置option
-        if (isAxisChart) {
-            axisOption.xAxis.data = chartData.xData
-            axisOption.series = chartData.series
-            // console.log(axisOption)
-            options = axisOption
-        }
-        else {
-            normalOption.series = chartData.series
-            options = normalOption
-        }
-        echartObj.current.setOption(options)
-    }, [chartData, isAxisChart])
-    // 销毁echarts实例
-    useEffect(() => {
-        return () => {
-            if (echartObj.current) {
-                echartObj.current.dispose()
-            }
-        }
-    }, [chartData, isAxisChart])
-    return (
-        <div style={style} ref={echartRef}></div>
-    )
-}
-
-export default Echarts;

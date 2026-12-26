@@ -1,59 +1,27 @@
 import React from 'react';
-import "./index.css"
-import { Button, Layout, Avatar, Dropdown } from 'antd';
-import { MenuFoldOutlined } from '@ant-design/icons';
-import { useDispatch } from 'react-redux';
-import { collapseMenu } from '../../store/reducers/tap'
+import { Avatar, Button, Dropdown, Layout } from 'antd';
+import { MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons';
+import { useNavigate } from 'react-router-dom';
+import userImg from '../../assets/images/user.jpg';
+import './index.css';
 
-const { Header } = Layout;
-const CommonHeader = ({ collapsed }) => {
+const items = [
+  { key: '/user', label: '用户管理' },
+  { key: '/other/pageTwo', label: '操作记录' },
+];
 
-    const logout = () => {
-    }
-
-    const items = [
-        {
-            key: '1',
-            label: (
-                <Button href="/user" target="_blank" rel="noopener noreferrer">
-                    个人中心
-                </Button>
-            ),
-        },
-        {
-            key: '2',
-            label: (
-                <Button onClick={() => logout} target="_blank" rel="noopener noreferrer">
-                    退出登录
-                </Button>
-            ),
-        }
-    ]
-    //闯将dispatch
-    const dispatch = useDispatch()
-    //点击展开收起按钮
-    const setCollapsed = () => {
-        dispatch(collapseMenu())
-    };
-
-    return (
-        <Header className='header-container'>
-            <Button
-                type="text"
-                icon={<MenuFoldOutlined />}
-                style={{
-                    fontSize: '16px',
-                    width: 64,
-                    height: 32,
-                    backgroundColor: "#fff"
-                }}
-                onClick={() => { setCollapsed() }}
-            />
-            <Dropdown menu={{ items }}>
-                <Avatar size={36} src={<img alt="logo" src={require('../../assets/images/user.jpg')} />} />
-            </Dropdown>
-        </Header>
-    )
+export default function CommonHeader({ collapsed, onToggle }) {
+  const navigate = useNavigate();
+  return (
+    <Layout.Header className="header-container">
+      <Button type="text" icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+        aria-label={collapsed ? '展开菜单' : '收起菜单'} onClick={onToggle} />
+      <span className="demo-status">本地演示 · 刷新后重置</span>
+      <Dropdown menu={{ items, onClick: ({ key }) => navigate(key) }} trigger={['click']}>
+        <button type="button" aria-label="快捷菜单" className="quick-menu">
+          <Avatar size={36} src={userImg} alt="演示用户" />
+        </button>
+      </Dropdown>
+    </Layout.Header>
+  );
 }
-
-export default CommonHeader;

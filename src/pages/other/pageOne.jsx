@@ -1,11 +1,6 @@
 import React from 'react';
+import Mall from '../mall';
 
-const PageOne = () => {
-    return (
-        <div>
-            PageOne
-        </div>
-    )
+export default function StockAlerts() {
+  return <Mall lowOnly />;
 }
-
-export default PageOne;

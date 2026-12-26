@@ -1,0 +1,35 @@
+.inventory-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.inventory-summary > * {
+  background: #f6f8fc;
+  border: 1px solid #e7ecf4;
+  border-radius: 9px;
+  color: #526179;
+  font-size: 13px;
+  padding: 12px 18px;
+}
+.inventory-summary strong {
+  display: block;
+  color: #24334a;
+  font-size: 23px;
+  font-weight: 600;
+}
+.inventory-summary a, .inventory-summary a strong, .records-heading a {
+  color: #1353bc;
+}
+.inventory-summary a { background: #eef6ff; }
+.inventory-summary a:hover { border-color: #1677ff; }
+.product-numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.product-numbers .ant-input-number { width: 100%; }
+@media (max-width: 620px) {
+  .inventory-summary { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .inventory-summary > * { padding: 8px 12px; }
+}

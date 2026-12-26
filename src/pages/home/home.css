@@ -1,85 +1,53 @@
 .home .user {
-    display: flex;
-    align-items: center;
-    padding-bottom: 20px;
-    margin-bottom: 20px;
-    border-bottom: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e3e7ef;
 }
-
 .home img {
-    height: 150px;
-    width: 150px;
-    border-radius: 50%;
-    margin-right: 40px;
+  height: 84px;
+  width: 84px;
+  border-radius: 50%;
+  margin-right: 20px;
 }
-
 .home .user-name {
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 6px;
 }
-
-.home .user-account {
-    font-size: 14px;
-    color: #333;
+.home .login-info { line-height: 26px; color: #59677a; }
+.home .login-info span { margin-left: 8px; color: #333; }
+.home .metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
-
-.home .login-info {
-    line-height: 28px;
-    font-size: 16px;
-    color: #949494;
+.home .metrics .ant-card-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 12px;
 }
-
-.home .login-info span {
-    margin-left: 10%;
-    color: #333;
+.home .icon-box {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  font-size: 23px;
+  color: white;
 }
-
-.home .num {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+.home .detail .num { font-size: 23px; font-weight: 600; }
+.home .detail .txt { color: #59677a; font-size: 13px; }
+.home .graph { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1000px) {
+  .home .metrics { grid-template-columns: repeat(2, 1fr); }
+  .home .graph { grid-template-columns: minmax(0, 1fr); }
 }
-
-.home .num .ant-card {
-    width: 33.33%;
-}
-
-.home .num .ant-card-body {
-    display: flex;
-    padding: 10px 25px;
-}
-
-.home .num .icon-box {
-    width: 80px;
-    height: 80px;
-    border-radius: 10%;
-    text-align: center;
-    line-height: 85px;
-    color: white;
-
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-}
-
-.home .anticon {
-    font-size: 30px;
-    margin-top: 25px;
-}
-
-.home .num .detail {
-    margin-left: 20%;
-}
-
-.home .num .detail .num {
-    font-size: 30px;
-}
-
-.home .num .detail .txt {
-    font-size: 15px;
-}
-
-.home .graph {
-    display: flex;
-    margin-top: 20px;
+@media (max-width: 520px) {
+  .home .metrics .ant-card-body { padding: 10px 8px; gap: 8px; }
+  .home .icon-box { width: 29px; height: 29px; font-size: 16px; }
+  .home .detail .num { font-size: 18px; }
+  .home .detail .txt { font-size: 12px; }
 }
